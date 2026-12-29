@@ -297,4 +297,23 @@ describe('公开页', () => {
     expect(page.get('section.refresh-index').text()).toContain('无链接的条目')
     expect(page.findAll('a[href=""]').length).toBe(0)
   })
+
+  it('页面出现配图，且图片是本地资源不热链外部', async () => {
+    const page = mount(App, { props: { api: createMockApi() } })
+    await flushPromises()
+    const figures = page.findAll('img')
+    expect(figures.length).toBeGreaterThan(0)
+    for (const figure of figures) {
+      expect(figure.attributes('src') ?? '').not.toMatch(/^https?:\/\//)
+    }
+  })
+
+  it('招聘账号登录后项目目录也有配图', async () => {
+    const page = mount(App, { props: { api: createMockApi() } })
+    await flushPromises()
+    await page.get('input.secret').setValue(secretOf('招聘账号'))
+    await page.get('button.login').trigger('click')
+    await flushPromises()
+    expect(page.get('section.project-index').findAll('img').length).toBeGreaterThan(0)
+  })
 })

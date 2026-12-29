@@ -9,8 +9,11 @@ defineProps<{ links: ChainLink[] }>()
     <h2>链荐</h2>
     <ul>
       <li v-for="item in links" :key="item.id">
-        <span class="words">{{ item.words }}</span>
-        <a v-if="item.link" :href="item.link">{{ item.link }}</a>
+        <img v-if="item.image" class="thumb" :src="item.image" :alt="item.words" />
+        <div>
+          <span class="words">{{ item.words }}</span>
+          <a v-if="item.link" :href="item.link">{{ item.link }}</a>
+        </div>
       </li>
     </ul>
   </section>

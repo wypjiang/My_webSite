@@ -1,7 +1,7 @@
 :root {
-  --ground: #f3eee4;
+  --ground: #f0f1ee;
   --ink: #1c1914;
-  --pine: #2c5c4e;
+  --accent: #3a5a7a;
   --serif: 'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
   --sans: 'Source Han Sans SC', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB',
     'Microsoft YaHei', sans-serif;
@@ -37,7 +37,7 @@ h2 {
 
 a {
   color: inherit;
-  text-decoration-color: var(--pine);
+  text-decoration-color: var(--accent);
   text-underline-offset: 0.2em;
 }
 
@@ -62,7 +62,7 @@ p {
 }
 
 .column > section {
-  border-top: 1px solid var(--pine);
+  border-top: 1px solid var(--accent);
   margin-top: 3rem;
   padding-top: 2.4rem;
 }
@@ -100,8 +100,26 @@ p {
   margin-bottom: 1.6rem;
 }
 
+.music-figure {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 1px solid var(--accent);
+  margin: 0 0 1.6rem;
+}
+
+.thumb {
+  display: block;
+  flex: 0 0 auto;
+  width: 5.5rem;
+  height: 3.8rem;
+  object-fit: cover;
+  border-bottom: 1px solid var(--accent);
+}
+
 .refresh-kind + .refresh-kind {
-  border-top: 1px solid var(--pine);
+  border-top: 1px solid var(--accent);
   margin-top: 2.2rem;
   padding-top: 2rem;
 }
@@ -134,7 +152,7 @@ button {
   padding: 0;
   cursor: pointer;
   text-decoration: underline;
-  text-decoration-color: var(--pine);
+  text-decoration-color: var(--accent);
   text-underline-offset: 0.2em;
 }
 
@@ -144,6 +162,9 @@ button {
 }
 
 .chain-links li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
   margin-bottom: 1.4rem;
   line-height: 1.9;
 }
@@ -168,9 +189,16 @@ button {
 }
 
 .project-index li + li {
-  border-top: 1px solid var(--pine);
+  border-top: 1px solid var(--accent);
   margin-top: 1.2rem;
   padding-top: 1.2rem;
+}
+
+.project-index .thumb {
+  float: right;
+  width: 6.5rem;
+  height: 4.4rem;
+  margin: 0 0 0.6rem 1.2rem;
 }
 
 .project-index h3 {
@@ -191,7 +219,7 @@ button {
 }
 
 .editor-group {
-  border-top: 1px solid var(--pine);
+  border-top: 1px solid var(--accent);
   margin-top: 1.8rem;
   padding-top: 1.5rem;
 }
@@ -230,7 +258,7 @@ button {
   color: inherit;
   background: none;
   border: 0;
-  border-bottom: 1px solid var(--pine);
+  border-bottom: 1px solid var(--accent);
   padding: 0.2rem 0;
   box-sizing: border-box;
   display: block;
@@ -262,7 +290,7 @@ button {
 }
 
 .site-footer {
-  border-top: 1px solid var(--pine);
+  border-top: 1px solid var(--accent);
   margin-top: 3.5rem;
   padding-top: 1.8rem;
   display: flex;
@@ -300,7 +328,7 @@ input.secret {
   color: inherit;
   background: none;
   border: 0;
-  border-bottom: 1px solid var(--pine);
+  border-bottom: 1px solid var(--accent);
   padding: 0.1rem 0;
   width: 9rem;
 }

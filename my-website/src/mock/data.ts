@@ -1,3 +1,8 @@
+import links1 from '../assets/links-1.jpg'
+import links2 from '../assets/links-2.jpg'
+import music from '../assets/music.jpg'
+import projects1 from '../assets/projects-1.jpg'
+import projects2 from '../assets/projects-2.jpg'
 import type { ChainLink, Profile, Project, RefreshItem, RefreshKind } from '../types'
 
 export const mockProfile: Profile = {
@@ -6,8 +11,8 @@ export const mockProfile: Profile = {
 }
 
 export const mockChainLinks: ChainLink[] = [
-  { id: 1, words: '每周必读的工程博客', link: 'https://example.com/blog' },
-  { id: 2, words: '一份写给自己的书单', link: 'https://example.com/books' },
+  { id: 1, words: '每周必读的工程博客', link: 'https://example.com/blog', image: links1 },
+  { id: 2, words: '一份写给自己的书单', link: 'https://example.com/books', image: links2 },
 ]
 
 export const mockProjects: Project[] = [
@@ -17,6 +22,7 @@ export const mockProjects: Project[] = [
     summary: '把这个站点做成一页安静的读物，而不是一张清单。',
     status: '在做',
     link: 'https://example.com/work/reading',
+    image: projects1,
   },
   {
     id: 2,
@@ -24,6 +30,7 @@ export const mockProjects: Project[] = [
     summary: '八年里走过的小路，整理成一叠可以翻的速写。',
     status: '已完成',
     link: 'https://example.com/work/walks',
+    image: projects2,
   },
 ]
 
@@ -34,6 +41,7 @@ export const mockRefreshBatches: Record<RefreshKind, RefreshItem[][]> = {
         title: '夜航西飞',
         artist: '陈婧霏',
         link: 'https://music.163.com/song/1',
+        image: music,
       },
     ],
     [
@@ -41,6 +49,7 @@ export const mockRefreshBatches: Record<RefreshKind, RefreshItem[][]> = {
         title: '山海之间',
         artist: '万能青年旅店',
         link: 'https://music.163.com/song/2',
+        image: music,
       },
     ],
   ],

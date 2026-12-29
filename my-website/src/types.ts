@@ -13,6 +13,7 @@ export interface Project {
   summary: string
   status: ProjectStatus
   link: string
+  image?: string
 }
 
 // 编辑器提交的新 Project 还没有 id，由接口分配。
@@ -22,6 +23,7 @@ export interface ChainLink {
   id: number
   words: string
   link: string
+  image?: string
 }
 
 export type RefreshKind = '音乐' | '热点' | '文章' | '书籍'
@@ -33,4 +35,5 @@ export interface RefreshItem {
   title: string
   link: string
   artist?: string
+  image?: string
 }

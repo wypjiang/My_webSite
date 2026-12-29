@@ -8,14 +8,14 @@ Status: ready-for-agent
 
 ## Solution
 
-用 Vue 做出一册暖纸读物。浏览器只向我们自己的 HTTP 接口要数据。访客看到简介、放大的音乐、三条带编号的目录和链荐。招聘账号登录后多出一份只读的项目目录。管理员在同一套版式里修改 Profile、链荐和 Project。助手在页脚，点开只说明尚未接入。
+用 Vue 做出一册中性纸感的读物。浏览器只向我们自己的 HTTP 接口要数据。访客看到简介、放大的音乐、三条带编号的目录和链荐。招聘账号登录后多出一份只读的项目目录。管理员在同一套版式里修改 Profile、链荐和 Project。助手在页脚，点开只说明尚未接入。
 
 ## User Stories
 
-1. As a 访客, I want the public page to use a warm ivory ground and ink-colored text, so that the page feels like paper rather than a blank screen.
+1. As a 访客, I want the public page to use a neutral, slightly cool paper ground and ink-colored text, so that the page feels like paper rather than a blank screen.
 2. As a 访客, I want the site name and section titles set in a Chinese serif, so that the page has a literary voice.
 3. As a 访客, I want body text in a sans serif with loose line spacing, so that long lines stay readable.
-4. As a 访客, I want pine green only on thin rules and link underlines, so that the color stays quiet.
+4. As a 访客, I want the slate blue accent only on thin rules and link underlines, so that the color stays quiet.
 5. As a 访客, I want one column of content with wide margins, so that the page feels spacious on a desktop.
 6. As a 访客, I want the same single column on a phone, so that I do not have to learn a second layout.
 7. As a 访客, I want all interface copy in Chinese, so that I can read the page without switching language.
@@ -75,7 +75,8 @@ Status: ready-for-agent
 - Editors stay on the same paper column. They are not a separate admin theme.
 - Project status is only 在做 or 已完成. The form offers those two and no third state.
 - The 助手 control toggles a short Chinese notice. It does not mount a conversation, a text field, or a call to a model.
-- Visual tokens are warm ivory ground, ink text, a Chinese serif for the site name and titles, a sans for body and index lines, and pine only for rules and underlines. There is no hero image and no card container.
+- Visual tokens are a neutral, slightly cool paper ground, ink text, a Chinese serif for the site name and titles, a sans for body and index lines, and a slate blue accent only for rules and underlines. There is no hero image and no card container.
+- A few local figures (the music block plus 链荐 and Project lines) add visual interest. They live in `src/assets/`, are delivered by the mock data through `api.ts`, and are never hotlinked from an external image host; the owner can replace them wholesale.
 - Copy that the interface itself writes is Chinese. Titles that arrive from upstream are shown as returned.
 
 ## Testing Decisions

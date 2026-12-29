@@ -217,6 +217,12 @@ button {
   line-height: 2;
 }
 
+.row-actions {
+  display: inline-flex;
+  gap: 0.8rem;
+  white-space: nowrap;
+}
+
 .editor-group input,
 .editor-group textarea,
 .editor-group select {

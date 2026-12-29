@@ -20,7 +20,7 @@ export interface SiteApi {
   logout(): Promise<void>
   readProjects(): Promise<Project[]>
   saveProfile(text: string): Promise<Profile>
-  saveChainLink(words: string, link: string): Promise<ChainLink[]>
+  saveChainLink(words: string, link: string, id?: number): Promise<ChainLink[]>
   removeChainLink(id: number): Promise<ChainLink[]>
   saveProject(input: ProjectInput, id?: number): Promise<Project[]>
   removeProject(id: number): Promise<Project[]>
@@ -73,15 +73,21 @@ export function createMockApi(): SiteApi {
       currentProfile = { ...currentProfile, text }
       return Promise.resolve(currentProfile)
     },
-    saveChainLink: (words, link) => {
+    saveChainLink: (words, link, id) => {
       if (currentRole !== '管理员') {
         return Promise.reject(new Error('未授权，只有管理员可以修改内容'))
       }
-      if (!link.trim()) {
-        return Promise.reject(new Error('链荐必须带有链接'))
+      if (!words.trim() || !link.trim()) {
+        return Promise.reject(new Error('链荐必须有话和链接'))
       }
-      const nextId = Math.max(0, ...currentLinks.map((item) => item.id)) + 1
-      currentLinks = [...currentLinks, { id: nextId, words, link }]
+      if (id === undefined) {
+        const nextId = Math.max(0, ...currentLinks.map((item) => item.id)) + 1
+        currentLinks = [...currentLinks, { id: nextId, words, link }]
+      } else {
+        currentLinks = currentLinks.map((item) =>
+          item.id === id ? { ...item, words, link } : item,
+        )
+      }
       return Promise.resolve(currentLinks)
     },
     removeChainLink: (id) => {

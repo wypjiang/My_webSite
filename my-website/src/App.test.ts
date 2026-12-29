@@ -248,4 +248,53 @@ describe('公开页', () => {
     expect(page.find('section.project-index').exists()).toBe(false)
     expect(page.find('section.content-editors').exists()).toBe(false)
   })
+
+  it('只有链接没有话的链荐被拒', async () => {
+    const page = mount(App, { props: { api: createMockApi() } })
+    await flushPromises()
+    await page.get('input.secret').setValue(secretOf('管理员'))
+    await page.get('button.login').trigger('click')
+    await flushPromises()
+    await page.get('input.link-url').setValue('https://example.com/only-link')
+    await page.get('button.save-link').trigger('click')
+    await flushPromises()
+    expect(page.get('section.chain-links').text()).not.toContain('https://example.com/only-link')
+  })
+
+  it('管理员可以编辑一条链荐', async () => {
+    const page = mount(App, { props: { api: createMockApi() } })
+    await flushPromises()
+    await page.get('input.secret').setValue(secretOf('管理员'))
+    await page.get('button.login').trigger('click')
+    await flushPromises()
+    await page.findAll('button.edit-link')[0].trigger('click')
+    await page.get('input.link-words').setValue('改过的话')
+    await page.get('button.save-link').trigger('click')
+    await flushPromises()
+    expect(page.get('section.chain-links').text()).toContain('改过的话')
+  })
+
+  it('管理员可以编辑一个项目', async () => {
+    const page = mount(App, { props: { api: createMockApi() } })
+    await flushPromises()
+    await page.get('input.secret').setValue(secretOf('管理员'))
+    await page.get('button.login').trigger('click')
+    await flushPromises()
+    await page.findAll('button.edit-project')[0].trigger('click')
+    await page.get('input.project-title').setValue('改过的项目名')
+    await page.get('button.save-project').trigger('click')
+    await flushPromises()
+    expect(page.get('section.project-index').text()).toContain('改过的项目名')
+  })
+
+  it('刷新项没有链接时不出现坏链接', async () => {
+    const api = {
+      ...createMockApi(),
+      readRefreshItems: () => Promise.resolve([{ title: '无链接的条目', link: '' }]),
+    }
+    const page = mount(App, { props: { api } })
+    await flushPromises()
+    expect(page.get('section.refresh-index').text()).toContain('无链接的条目')
+    expect(page.findAll('a[href=""]').length).toBe(0)
+  })
 })

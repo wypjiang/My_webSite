@@ -11,35 +11,71 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   saveProfile: [text: string]
-  saveLink: [words: string, link: string]
+  saveLink: [words: string, link: string, id?: number]
   removeLink: [id: number]
-  saveProject: [input: ProjectInput]
+  saveProject: [input: ProjectInput, id?: number]
   removeProject: [id: number]
 }>()
 
 const profileText = ref(props.profile.text)
 const linkWords = ref('')
 const linkUrl = ref('')
+const editingLinkId = ref<number | null>(null)
 const projectTitle = ref('')
 const projectSummary = ref('')
 const projectStatus = ref<ProjectStatus>('在做')
 const projectLink = ref('')
+const editingProjectId = ref<number | null>(null)
 
 function submitProfile() {
   emit('saveProfile', profileText.value)
 }
 
+function editLink(item: ChainLink) {
+  editingLinkId.value = item.id
+  linkWords.value = item.words
+  linkUrl.value = item.link
+}
+
+function clearLinkForm() {
+  editingLinkId.value = null
+  linkWords.value = ''
+  linkUrl.value = ''
+}
+
 function submitLink() {
-  emit('saveLink', linkWords.value, linkUrl.value)
+  emit('saveLink', linkWords.value, linkUrl.value, editingLinkId.value ?? undefined)
+  clearLinkForm()
+}
+
+function editProject(item: Project) {
+  editingProjectId.value = item.id
+  projectTitle.value = item.title
+  projectSummary.value = item.summary
+  projectStatus.value = item.status
+  projectLink.value = item.link
+}
+
+function clearProjectForm() {
+  editingProjectId.value = null
+  projectTitle.value = ''
+  projectSummary.value = ''
+  projectStatus.value = '在做'
+  projectLink.value = ''
 }
 
 function submitProject() {
-  emit('saveProject', {
-    title: projectTitle.value,
-    summary: projectSummary.value,
-    status: projectStatus.value,
-    link: projectLink.value,
-  })
+  emit(
+    'saveProject',
+    {
+      title: projectTitle.value,
+      summary: projectSummary.value,
+      status: projectStatus.value,
+      link: projectLink.value,
+    },
+    editingProjectId.value ?? undefined,
+  )
+  clearProjectForm()
 }
 </script>
 
@@ -56,19 +92,27 @@ function submitProject() {
       <ul>
         <li v-for="item in links" :key="item.id">
           <span>{{ item.words }}</span>
-          <button type="button" @click="emit('removeLink', item.id)">移除</button>
+          <span class="row-actions">
+            <button type="button" class="edit-link" @click="editLink(item)">编辑</button>
+            <button type="button" @click="emit('removeLink', item.id)">移除</button>
+          </span>
         </li>
       </ul>
       <input v-model="linkWords" class="link-words" placeholder="想说的话" />
       <input v-model="linkUrl" class="link-url" placeholder="链接" />
-      <button type="button" class="save-link" @click="submitLink">添加链荐</button>
+      <button type="button" class="save-link" @click="submitLink">
+        {{ editingLinkId === null ? '添加链荐' : '保存链荐' }}
+      </button>
     </div>
     <div class="editor-group">
       <h3>项目</h3>
       <ul>
         <li v-for="item in projects" :key="item.id">
           <span>{{ item.title }}</span>
-          <button type="button" @click="emit('removeProject', item.id)">移除</button>
+          <span class="row-actions">
+            <button type="button" class="edit-project" @click="editProject(item)">编辑</button>
+            <button type="button" @click="emit('removeProject', item.id)">移除</button>
+          </span>
         </li>
       </ul>
       <input v-model="projectTitle" class="project-title" placeholder="标题" />
@@ -78,7 +122,9 @@ function submitProject() {
         <option value="已完成">已完成</option>
       </select>
       <input v-model="projectLink" class="project-link" placeholder="链接" />
-      <button type="button" class="save-project" @click="submitProject">添加项目</button>
+      <button type="button" class="save-project" @click="submitProject">
+        {{ editingProjectId === null ? '添加项目' : '保存项目' }}
+      </button>
     </div>
     <p v-if="notice" class="editor-notice">{{ notice }}</p>
   </section>

@@ -46,7 +46,8 @@ function noticeFrom(error: unknown): string {
 
 async function handleLogin(secret: string) {
   try {
-    role.value = await props.api.login(secret)
+    await props.api.login(secret)
+    role.value = await props.api.readSession()
     projects.value = await props.api.readProjects()
     loginFailure.value = ''
   } catch {
@@ -72,9 +73,9 @@ async function saveProfileText(text: string) {
   }
 }
 
-async function saveLink(words: string, link: string) {
+async function saveLink(words: string, link: string, id?: number) {
   try {
-    chainLinks.value = await props.api.saveChainLink(words, link)
+    chainLinks.value = await props.api.saveChainLink(words, link, id)
     editorNotice.value = ''
   } catch (error) {
     editorNotice.value = noticeFrom(error)
@@ -90,9 +91,9 @@ async function removeLink(id: number) {
   }
 }
 
-async function saveProject(input: ProjectInput) {
+async function saveProject(input: ProjectInput, id?: number) {
   try {
-    projects.value = await props.api.saveProject(input)
+    projects.value = await props.api.saveProject(input, id)
     editorNotice.value = ''
   } catch (error) {
     editorNotice.value = noticeFrom(error)

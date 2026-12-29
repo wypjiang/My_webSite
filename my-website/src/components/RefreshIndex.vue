@@ -16,8 +16,10 @@ const emit = defineEmits<{ refresh: [kind: RefreshKind] }>()
       <h2>{{ kind }}</h2>
       <p v-if="index[kind].length === 0" class="empty">暂无内容</p>
       <ol v-else>
-        <li v-for="item in index[kind]" :key="item.link">
-          {{ kind }} <a :href="item.link">{{ item.title }}</a>
+        <li v-for="item in index[kind]" :key="`${kind}-${item.title}`">
+          {{ kind }}
+          <a v-if="item.link" :href="item.link">{{ item.title }}</a>
+          <span v-else>{{ item.title }}</span>
         </li>
       </ol>
       <p v-if="failedKinds.includes(kind)" class="notice">刷新失败，请稍后再试</p>

@@ -42,7 +42,7 @@ src/
 
 ### 组件
 
-- 按内容块拆组件，随实现逐步引入，不预先建空组件。文件名 PascalCase，固定用这些名字，不另造同义词：`SiteHeader`、`ProfileBlock`、`MusicBlock`、`RefreshIndex`、`ChainLinkList`、`ProjectIndex`、`SiteFooter`、`LoginSwitch`、`AssistantNotice`、`ContentEditors`。
+- 按内容块拆组件，随实现逐步引入，不预先建空组件。文件名 PascalCase，固定用这些名字，不另造同义词：`SiteHeader`、`ProfileBlock`、`MusicBlock`、`RefreshIndex`、`ChainLinkList`、`ProjectIndex`、`SiteFooter`、`LoginSwitch`、`AssistantNotice`、`ContentEditors`。全宽页眉层由 `SiteHeader` 承载，登录下拉复用 `LoginSwitch`，不为它们新增组件名。
 - 组件**不直接取数**：数据经 props 传入，或由调用方从 `api.ts` 注入。这样 fake 接口是唯一 seam。
 - props 用 TS 定义（`defineProps<...>()`），不用运行时数组形式、不用 `any`。
 - 不建"卡片容器"、不建插画横幅；编辑器也用同一套纸面版式，不是独立的 admin 主题。
@@ -67,12 +67,13 @@ src/
 
 - 只用 `src/style.css` 已定义的 token：`--ground`（中性微冷纸白 `#f0f1ee`）、`--ink`（墨）、`--accent`（石板蓝 `#3a5a7a`）、`--serif`、`--sans`。
 - 站名与标题用中文衬线，正文与目录行用 sans 且行距宽松；`--accent` **只**用于细线和链接下划线。
-- 配图放 `src/assets/`，只做点缀（音乐块一张主图、链荐与项目条目小缩略图），由 `mock/` 假数据经 `api.ts` 注入，组件按 props 渲染；不热链外部图片，浏览器不直连第三方，站主可整体替换。
-- 单栏、桌面宽边距、手机同一单栏；不做深色主题、圆角卡片、插画横幅或第二套手机版式。
+- 配图放 `src/assets/`，只做点缀（音乐块一张主图、链荐与项目条目、编号目录条目小缩略图），由 `mock/` 假数据经 `api.ts` 注入，组件按 props 渲染；不热链外部图片，浏览器不直连第三方，站主可整体替换。
+- 内容栏 `min(54rem, 100%)` 居中；全宽页眉层承载站名与右上角身份圆标下拉，内边距对齐栏边；仍单栏、手机同一单栏；不做深色主题、圆角卡片、插画横幅或第二套手机版式。
+- 页脚底部中央预留备案号位（ICP 编号 + 工信部链接 + 公安备案本地图标位），字段为空时整行不渲染；法定外链只是 `<a>` 导航，不发起 fetch/XHR。
 
 ### 测试
 
 - 被测模块是"运行中的页面 + `api.ts` 的 fake"，fake 是唯一 seam；不启动 Java 进程、不调上游、不渲染后端。
 - 断言"访客、招聘账号、管理员**能看到什么、能做什么**"，不断言组件内部、class 名或私有状态形状。
-- 覆盖：单栏顺序、更大的音乐块、按 kind 刷新、失败刷新保留旧标题、未登录无 Project、招聘账号只读项目目录、管理员编辑器、无链接的链荐被拒、助手提示无输入框。
+- 覆盖：单栏顺序、更大的音乐块、按 kind 刷新、失败刷新保留旧标题、未登录无 Project、招聘账号只读项目目录、管理员编辑器、无链接的链荐被拒、助手提示无输入框、页眉登录下拉、目录配图、备案位空值不渲染。
 - 测试框架 vitest + happy-dom，文件名 `*.test.ts`，放在被测文件同目录。

@@ -94,16 +94,20 @@ describe('公开页', () => {
     expect(links.find('a').exists()).toBe(false)
   })
 
-  it('页脚有登录开关和一行助手入口', async () => {
+  it('页眉右上角有登录下拉，页脚有助手入口', async () => {
     const page = mount(App, { props: { api: createMockApi() } })
     await flushPromises()
-    expect(page.get('footer.site-footer').text()).toContain('登录')
-    expect(page.get('button.assistant-toggle').text()).toContain('助手')
+    expect(page.get('header.site-header').find('button.identity-mark').exists()).toBe(true)
+    expect(page.get('footer.site-footer').text()).toContain('助手')
+    expect(page.find('input.secret').exists()).toBe(false)
+    await page.get('button.identity-mark').trigger('click')
+    expect(page.find('input.secret').exists()).toBe(true)
   })
 
   it('输错密钥保持未登录并显示中文失败提示', async () => {
     const page = mount(App, { props: { api: createMockApi() } })
     await flushPromises()
+    await page.get('button.identity-mark').trigger('click')
     await page.get('input.secret').setValue('not-a-real-secret')
     await page.get('button.login').trigger('click')
     await flushPromises()
@@ -116,12 +120,24 @@ describe('公开页', () => {
     for (const { role, secret } of mockCredentials) {
       const page = mount(App, { props: { api: createMockApi() } })
       await flushPromises()
+      await page.get('button.identity-mark').trigger('click')
       await page.get('input.secret').setValue(secret)
       await page.get('button.login').trigger('click')
       await flushPromises()
       expect(page.get('.session-state').text()).toContain(role)
       expect(page.find('button.logout').exists()).toBe(true)
     }
+  })
+
+  it('身份圆标随登录身份变化', async () => {
+    const page = mount(App, { props: { api: createMockApi() } })
+    await flushPromises()
+    expect(page.get('button.identity-mark').text()).toBe('登')
+    await page.get('button.identity-mark').trigger('click')
+    await page.get('input.secret').setValue(secretOf('管理员'))
+    await page.get('button.login').trigger('click')
+    await flushPromises()
+    expect(page.get('button.identity-mark').text()).toBe('管')
   })
 
   it('助手点开只显示尚未接入，无输入框与发送按钮', async () => {
@@ -145,6 +161,7 @@ describe('公开页', () => {
   it('招聘账号登录后同一栏出现只读项目目录', async () => {
     const page = mount(App, { props: { api: createMockApi() } })
     await flushPromises()
+    await page.get('button.identity-mark').trigger('click')
     await page.get('input.secret').setValue(secretOf('招聘账号'))
     await page.get('button.login').trigger('click')
     await flushPromises()
@@ -164,6 +181,7 @@ describe('公开页', () => {
   it('登出后立即移除项目目录', async () => {
     const page = mount(App, { props: { api: createMockApi() } })
     await flushPromises()
+    await page.get('button.identity-mark').trigger('click')
     await page.get('input.secret').setValue(secretOf('招聘账号'))
     await page.get('button.login').trigger('click')
     await flushPromises()
@@ -177,6 +195,7 @@ describe('公开页', () => {
   it('管理员在同一栏看到项目目录和编辑器', async () => {
     const page = mount(App, { props: { api: createMockApi() } })
     await flushPromises()
+    await page.get('button.identity-mark').trigger('click')
     await page.get('input.secret').setValue(secretOf('管理员'))
     await page.get('button.login').trigger('click')
     await flushPromises()
@@ -192,6 +211,7 @@ describe('公开页', () => {
   it('管理员保存简介后公开页立即更新', async () => {
     const page = mount(App, { props: { api: createMockApi() } })
     await flushPromises()
+    await page.get('button.identity-mark').trigger('click')
     await page.get('input.secret').setValue(secretOf('管理员'))
     await page.get('button.login').trigger('click')
     await flushPromises()
@@ -204,6 +224,7 @@ describe('公开页', () => {
   it('无链接的链荐被拒并给出中文提示', async () => {
     const page = mount(App, { props: { api: createMockApi() } })
     await flushPromises()
+    await page.get('button.identity-mark').trigger('click')
     await page.get('input.secret').setValue(secretOf('管理员'))
     await page.get('button.login').trigger('click')
     await flushPromises()
@@ -217,6 +238,7 @@ describe('公开页', () => {
   it('缺标题或摘要的 Project 被拒', async () => {
     const page = mount(App, { props: { api: createMockApi() } })
     await flushPromises()
+    await page.get('button.identity-mark').trigger('click')
     await page.get('input.secret').setValue(secretOf('管理员'))
     await page.get('button.login').trigger('click')
     await flushPromises()
@@ -239,6 +261,7 @@ describe('公开页', () => {
   it('登出同时隐藏项目目录和编辑控件', async () => {
     const page = mount(App, { props: { api: createMockApi() } })
     await flushPromises()
+    await page.get('button.identity-mark').trigger('click')
     await page.get('input.secret').setValue(secretOf('管理员'))
     await page.get('button.login').trigger('click')
     await flushPromises()
@@ -252,6 +275,7 @@ describe('公开页', () => {
   it('只有链接没有话的链荐被拒', async () => {
     const page = mount(App, { props: { api: createMockApi() } })
     await flushPromises()
+    await page.get('button.identity-mark').trigger('click')
     await page.get('input.secret').setValue(secretOf('管理员'))
     await page.get('button.login').trigger('click')
     await flushPromises()
@@ -264,6 +288,7 @@ describe('公开页', () => {
   it('管理员可以编辑一条链荐', async () => {
     const page = mount(App, { props: { api: createMockApi() } })
     await flushPromises()
+    await page.get('button.identity-mark').trigger('click')
     await page.get('input.secret').setValue(secretOf('管理员'))
     await page.get('button.login').trigger('click')
     await flushPromises()
@@ -277,6 +302,7 @@ describe('公开页', () => {
   it('管理员可以编辑一个项目', async () => {
     const page = mount(App, { props: { api: createMockApi() } })
     await flushPromises()
+    await page.get('button.identity-mark').trigger('click')
     await page.get('input.secret').setValue(secretOf('管理员'))
     await page.get('button.login').trigger('click')
     await flushPromises()
@@ -311,9 +337,23 @@ describe('公开页', () => {
   it('招聘账号登录后项目目录也有配图', async () => {
     const page = mount(App, { props: { api: createMockApi() } })
     await flushPromises()
+    await page.get('button.identity-mark').trigger('click')
     await page.get('input.secret').setValue(secretOf('招聘账号'))
     await page.get('button.login').trigger('click')
     await flushPromises()
     expect(page.get('section.project-index').findAll('img').length).toBeGreaterThan(0)
+  })
+
+  it('编号目录每条都有配图', async () => {
+    const page = mount(App, { props: { api: createMockApi() } })
+    await flushPromises()
+    expect(page.get('section.refresh-index').findAll('img.index-thumb').length).toBe(6)
+  })
+
+  it('备案号字段为空时页脚不渲染备案位', async () => {
+    const page = mount(App, { props: { api: createMockApi() } })
+    await flushPromises()
+    expect(page.find('.filing-line').exists()).toBe(false)
+    expect(page.findAll('a[href="https://beian.miit.gov.cn/"]').length).toBe(0)
   })
 })

@@ -24,9 +24,29 @@ body {
 
 .column {
   box-sizing: border-box;
-  width: min(38rem, 100%);
+  width: min(54rem, 100%);
   margin-inline: auto;
-  padding: 4.5rem 1.5rem 5rem;
+  padding: 2.6rem 1.5rem 5rem;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--accent);
+}
+
+.header-inner {
+  box-sizing: border-box;
+  width: min(54rem, 100%);
+  margin-inline: auto;
+  padding: 1.3rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-header h1 {
+  font-size: 2rem;
+  line-height: 1.3;
 }
 
 h1,
@@ -335,6 +355,69 @@ input.secret {
 
 input.secret:focus {
   outline: none;
+}
+
+.login-switch {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.identity-mark {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1;
+  text-decoration: none;
+  padding: 0;
+}
+
+.login-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.6rem);
+  z-index: 10;
+  width: 15rem;
+  box-sizing: border-box;
+  padding: 1rem 1.2rem;
+  background: var(--ground);
+  border: 1px solid var(--accent);
+}
+
+.login-dropdown .session-state,
+.login-dropdown .failure {
+  font-size: 0.85rem;
+  margin: 0 0 0.8rem;
+}
+
+.login-dropdown .secret {
+  width: 100%;
+  margin-bottom: 0.8rem;
+}
+
+.filing-line {
+  width: 100%;
+  text-align: center;
+  margin: 1.6rem 0 0;
+  font-size: 0.85rem;
+}
+
+.filing-icon {
+  width: 1rem;
+  height: 1rem;
+  vertical-align: middle;
+  margin-right: 0.4rem;
+}
+
+.index-thumb {
+  float: left;
+  width: 3.6rem;
+  height: 2.7rem;
+  margin: 0.35rem 0.8rem 0 0;
 }
 
 @media (max-width: 30rem) {

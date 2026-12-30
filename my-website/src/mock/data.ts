@@ -1,3 +1,8 @@
+import index1 from '../assets/index-1.jpg'
+import index2 from '../assets/index-2.jpg'
+import index3 from '../assets/index-3.jpg'
+import index4 from '../assets/index-4.jpg'
+import index5 from '../assets/index-5.jpg'
 import links1 from '../assets/links-1.jpg'
 import links2 from '../assets/links-2.jpg'
 import music from '../assets/music.jpg'
@@ -55,32 +60,32 @@ export const mockRefreshBatches: Record<RefreshKind, RefreshItem[][]> = {
   ],
   热点: [
     [
-      { title: '国产大模型再降价', link: 'https://zhihu.com/q/1' },
-      { title: '春节档票房破纪录', link: 'https://zhihu.com/q/2' },
+      { title: '国产大模型再降价', link: 'https://zhihu.com/q/1', image: index1 },
+      { title: '春节档票房破纪录', link: 'https://zhihu.com/q/2', image: index2 },
     ],
     [
-      { title: '县城咖啡馆观察', link: 'https://zhihu.com/q/3' },
-      { title: '新型职业上岗', link: 'https://zhihu.com/q/4' },
+      { title: '县城咖啡馆观察', link: 'https://zhihu.com/q/3', image: index3 },
+      { title: '新型职业上岗', link: 'https://zhihu.com/q/4', image: index4 },
     ],
   ],
   文章: [
     [
-      { title: '如何阅读一份财报', link: 'https://juejin.cn/p/1' },
-      { title: '写给初学者的 HTTP 笔记', link: 'https://juejin.cn/p/2' },
+      { title: '如何阅读一份财报', link: 'https://juejin.cn/p/1', image: index5 },
+      { title: '写给初学者的 HTTP 笔记', link: 'https://juejin.cn/p/2', image: links1 },
     ],
     [
-      { title: '一次失败的重构复盘', link: 'https://juejin.cn/p/3' },
-      { title: '慢变量与快迭代', link: 'https://juejin.cn/p/4' },
+      { title: '一次失败的重构复盘', link: 'https://juejin.cn/p/3', image: links2 },
+      { title: '慢变量与快迭代', link: 'https://juejin.cn/p/4', image: projects1 },
     ],
   ],
   书籍: [
     [
-      { title: '《置身事内》', link: 'https://weread.qq.com/b/1' },
-      { title: '《夜晚的潜水艇》', link: 'https://weread.qq.com/b/2' },
+      { title: '《置身事内》', link: 'https://weread.qq.com/b/1', image: projects2 },
+      { title: '《夜晚的潜水艇》', link: 'https://weread.qq.com/b/2', image: music },
     ],
     [
-      { title: '《纳瓦尔宝典》', link: 'https://weread.qq.com/b/3' },
-      { title: '《漫长的余生》', link: 'https://weread.qq.com/b/4' },
+      { title: '《纳瓦尔宝典》', link: 'https://weread.qq.com/b/3', image: index1 },
+      { title: '《漫长的余生》', link: 'https://weread.qq.com/b/4', image: index2 },
     ],
   ],
 }

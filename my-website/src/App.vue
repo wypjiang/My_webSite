@@ -141,35 +141,39 @@ onMounted(async () => {
 </script>
 
 <template>
-  <main class="column">
-    <SiteHeader v-if="profile" :name="profile.name" />
-    <ProfileBlock v-if="profile" :profile="profile" />
-    <MusicBlock v-if="music" :item="music" />
-    <RefreshIndex
-      :index="index"
-      :kinds="indexKinds"
-      :failed-kinds="failedKinds"
-      @refresh="refreshKind"
-    />
-    <ChainLinkList :links="chainLinks" />
-    <ProjectIndex v-if="role" :projects="projects" />
-    <ContentEditors
-      v-if="role === '管理员' && profile"
-      :profile="profile"
-      :links="chainLinks"
-      :projects="projects"
-      :notice="editorNotice"
-      @save-profile="saveProfileText"
-      @save-link="saveLink"
-      @remove-link="removeLink"
-      @save-project="saveProject"
-      @remove-project="removeProject"
-    />
-    <SiteFooter
+  <div class="page">
+    <SiteHeader
+      v-if="profile"
+      :name="profile.name"
       :role="role"
       :failure="loginFailure"
       @login="handleLogin"
       @logout="handleLogout"
     />
-  </main>
+    <main class="column">
+      <ProfileBlock v-if="profile" :profile="profile" />
+      <MusicBlock v-if="music" :item="music" />
+      <RefreshIndex
+        :index="index"
+        :kinds="indexKinds"
+        :failed-kinds="failedKinds"
+        @refresh="refreshKind"
+      />
+      <ChainLinkList :links="chainLinks" />
+      <ProjectIndex v-if="role" :projects="projects" />
+      <ContentEditors
+        v-if="role === '管理员' && profile"
+        :profile="profile"
+        :links="chainLinks"
+        :projects="projects"
+        :notice="editorNotice"
+        @save-profile="saveProfileText"
+        @save-link="saveLink"
+        @remove-link="removeLink"
+        @save-project="saveProject"
+        @remove-project="removeProject"
+      />
+      <SiteFooter />
+    </main>
+  </div>
 </template>

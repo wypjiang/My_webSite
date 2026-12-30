@@ -16,7 +16,7 @@ Status: ready-for-agent
 2. As a 访客, I want the site name and section titles set in a Chinese serif, so that the page has a literary voice.
 3. As a 访客, I want body text in a sans serif with loose line spacing, so that long lines stay readable.
 4. As a 访客, I want the slate blue accent only on thin rules and link underlines, so that the color stays quiet.
-5. As a 访客, I want one column of content with wide margins, so that the page feels spacious on a desktop.
+5. As a 访客, I want one widened column of content with moderate margins, so that the page feels spacious without leaving the desktop empty.
 6. As a 访客, I want the same single column on a phone, so that I do not have to learn a second layout.
 7. As a 访客, I want all interface copy in Chinese, so that I can read the page without switching language.
 8. As a 访客, I want a large site name at the top, so that I know whose site I have opened.
@@ -37,7 +37,7 @@ Status: ready-for-agent
 23. As a 访客, I want an empty 链荐 list to leave the section heading and no broken link, so that a new site still looks finished.
 24. As a 访客, I want no Project titles anywhere on the public page, so that work summaries stay off the open internet.
 25. As a 访客, I want no link, button, or teaser that leads to Project, so that I cannot stumble into the recruiter reading.
-26. As a 访客, I want the login switch in the footer, so that signing in is available without dominating the reading.
+26. As a 访客, I want the login switch tucked behind an identity mark in the top-right corner of a full-width header, so that signing in is available without dominating the reading.
 27. As a 访客, I want the login switch to accept either the 管理员 or the 招聘账号, so that both identities enter through the same control.
 28. As a 访客, I want a wrong secret to leave me logged out and tell me in Chinese that it failed, so that I do not see a half-signed-in page.
 29. As a 访客, I want the 助手 to be one short line beside the footer, so that the entrance exists without becoming a chat panel.
@@ -65,18 +65,19 @@ Status: ready-for-agent
 
 - The public site is a Vue 3 application built with Vite and TypeScript. The build is static files served from the same machine as the interface.
 - The only seam is the HTTP interface owned by the backend. The page reads and writes through that interface. It does not call NetEase, Zhihu, 掘金, 微信读书, or a model.
-- There is one public column. Its order is the site name, Profile, the music 刷新项, the numbered index of 热点 then 文章 then 书籍, then 链荐. The login switch and the 助手 line sit in the footer.
+- There is one public column, widened to `min(54rem, 100%)`. Its order is the site name, Profile, the music 刷新项, the numbered index of 热点 then 文章 then 书籍, then 链荐. A full-width header above it holds the site name and a top-right identity mark whose dropdown carries the login switch; the 助手 line stays in the footer, which also reserves a centred filing line.
 - Profile is rendered from the single public Profile resource. It has no route of its own.
 - The music block is larger than each of the other three kinds. It shows title, artist, and a link. The other kinds are index lines: number, title, link.
 - Refresh asks the interface for another batch of one kind. The page keeps the previous batch if the request fails.
 - 链荐 renders as a bibliography. A missing link is not shown as a clickable row; the admin form will not submit one.
-- Project is absent from the markup until the session role is 招聘账号 or 管理员. The project index uses the same paper, type, and pine rules.
+- Project is absent from the markup until the session role is 招聘账号 or 管理员. The project index uses the same paper, type, and accent rules.
 - The login switch posts the shared login action and then reads the session role. 招聘账号 receives the project index only. 管理员 receives the project index plus editors for Profile, 链荐, and Project.
 - Editors stay on the same paper column. They are not a separate admin theme.
 - Project status is only 在做 or 已完成. The form offers those two and no third state.
 - The 助手 control toggles a short Chinese notice. It does not mount a conversation, a text field, or a call to a model.
 - Visual tokens are a neutral, slightly cool paper ground, ink text, a Chinese serif for the site name and titles, a sans for body and index lines, and a slate blue accent only for rules and underlines. There is no hero image and no card container.
-- A few local figures (the music block plus 链荐 and Project lines) add visual interest. They live in `src/assets/`, are delivered by the mock data through `api.ts`, and are never hotlinked from an external image host; the owner can replace them wholesale.
+- Local figures (the music block, 链荐 and Project lines, and the numbered index lines) add visual interest. They live in `src/assets/`, are delivered by the mock data through `api.ts` along with each refresh batch, and are never hotlinked from an external image host; the owner can replace them wholesale.
+- The footer reserves a centred line for the ICP filing number and a local icon slot for the public-security filing, both driven by an empty config value so nothing renders until a number exists. The filing link is a plain `<a>` navigation, not a call to a third-party data service.
 - Copy that the interface itself writes is Chinese. Titles that arrive from upstream are shown as returned.
 
 ## Testing Decisions
@@ -99,4 +100,4 @@ Status: ready-for-agent
 ## Further Notes
 
 - The backend spec for this same first version owns the HTTP contract, the two login identities, and the upstream caching. This page assumes that contract.
-- ADR 0003 records why the page is a warm-paper reading layout. The glossary terms 访客, 管理员, 招聘账号, Profile, Project, 链荐, 刷新项, and 助手 are the only names to use in the interface and in later tickets.
+- ADR 0003 records why the page is a paper-like reading layout; ADR 0004 and 0005 record its later visual evolution. The glossary terms 访客, 管理员, 招聘账号, Profile, Project, 链荐, 刷新项, and 助手 are the only names to use in the interface and in later tickets.

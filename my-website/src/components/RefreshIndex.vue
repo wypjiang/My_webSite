@@ -17,6 +17,12 @@ const emit = defineEmits<{ refresh: [kind: RefreshKind] }>()
       <p v-if="index[kind].length === 0" class="empty">暂无内容</p>
       <ol v-else>
         <li v-for="item in index[kind]" :key="`${kind}-${item.title}`">
+          <img
+            v-if="item.image"
+            class="thumb index-thumb"
+            :src="item.image"
+            :alt="item.title"
+          />
           {{ kind }}
           <a v-if="item.link" :href="item.link">{{ item.title }}</a>
           <span v-else>{{ item.title }}</span>

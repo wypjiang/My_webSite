@@ -17,15 +17,19 @@ const emit = defineEmits<{ refresh: [kind: RefreshKind] }>()
       <p v-if="index[kind].length === 0" class="empty">暂无内容</p>
       <ol v-else>
         <li v-for="item in index[kind]" :key="`${kind}-${item.title}`">
-          <img
-            v-if="item.image"
-            class="thumb index-thumb"
-            :src="item.image"
-            :alt="item.title"
-          />
-          {{ kind }}
-          <a v-if="item.link" :href="item.link">{{ item.title }}</a>
-          <span v-else>{{ item.title }}</span>
+          <div class="index-line">
+            <img
+              v-if="item.image"
+              class="thumb index-thumb"
+              :src="item.image"
+              :alt="item.title"
+            />
+            <span class="index-text">
+              {{ kind }}
+              <a v-if="item.link" :href="item.link">{{ item.title }}</a>
+              <span v-else>{{ item.title }}</span>
+            </span>
+          </div>
         </li>
       </ol>
       <p v-if="failedKinds.includes(kind)" class="notice">刷新失败，请稍后再试</p>
